@@ -1,0 +1,32 @@
+# Build outputs and artifacts
+node_modules/
+dist/
+build/
+out/
+.next/
+.nuxt/
+.vercel/
+.output/
+
+# Dependencies (node_modules is ignored by default, but explicit is safe)
+node_modules/
+
+# Lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Test coverage and caches
+coverage/
+.cache/
+.turbo/
+
+# Minified or generated files
+*.min.js
+*.min.css
+*.tsbuildinfo
+
+# Environment and IDE configs
+.env*
+.vscode/
+.idea/
