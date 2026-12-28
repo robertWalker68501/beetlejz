@@ -1,7 +1,12 @@
 import SayHelloForm from '@/components/home/SayHelloForm';
+import { Spinner } from '@/components/ui/spinner';
+import prisma from '@/lib/prisma';
 import Image from 'next/image';
+import { Suspense } from 'react';
 
-const Home = () => {
+const ViewHome = async () => {
+  const messages = await prisma.helloMessage.findMany();
+
   return (
     <div className='page-wrapper my-5 flex flex-1 flex-col'>
       <div className='grid w-full flex-1 items-center gap-8 lg:grid-cols-2 lg:gap-12'>
@@ -23,11 +28,34 @@ const Home = () => {
           />
         </div>
 
-        <div className='flex justify-center lg:justify-end'>
+        <div className='flex flex-col items-center gap-4 lg:items-end'>
           <SayHelloForm />
+          <div className='flex w-full max-w-lg flex-col gap-2'>
+            {messages.map((message) => (
+              <div key={message.id}>
+                <p>{message.gamerName}</p>
+                <p>{message.message}</p>
+                <hr />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
+  );
+};
+
+const Home = () => {
+  return (
+    <Suspense
+      fallback={
+        <div>
+          <Spinner />
+        </div>
+      }
+    >
+      <ViewHome />
+    </Suspense>
   );
 };
 
