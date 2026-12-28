@@ -7,13 +7,12 @@ import { sayHelloSchema } from '@/lib/schemas/say-hello-schema';
 import { FormFieldControl } from '../form-fields/FormFieldControl';
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/card';
 import { FieldGroup, FieldSet } from '../ui/field';
-import { useRouter } from 'next/navigation';
 import { Button } from '../ui/button';
 import { Spinner } from '../ui/spinner';
+import { toast } from '../ui/toast';
+import { submitSayHello } from '@/lib/actions/say-hello';
 
 const SayHelloForm = () => {
-  const router = useRouter();
-
   const form = useForm<z.infer<typeof sayHelloSchema>>({
     resolver: zodResolver(sayHelloSchema),
     defaultValues: {
@@ -26,7 +25,25 @@ const SayHelloForm = () => {
 
   const { isSubmitting } = form.formState;
 
-  const onSubmit = (data: z.infer<typeof sayHelloSchema>) => {};
+  const onSubmit = async (data: z.infer<typeof sayHelloSchema>) => {
+    const result = await submitSayHello(data);
+
+    if (!result.success) {
+      toast.add({
+        type: 'error',
+        title: 'Unable to send',
+        description: result.error,
+      });
+      return;
+    }
+
+    form.reset();
+    toast.add({
+      type: 'success',
+      title: 'Message sent',
+      description: 'Thanks for saying hello. We will be in touch soon.',
+    });
+  };
 
   return (
     <Card className='w-full max-w-lg shrink-0'>
