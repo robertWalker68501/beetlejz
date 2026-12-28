@@ -3,6 +3,7 @@
 import prisma from '@/lib/prisma';
 import { sayHelloSchema } from '@/lib/schemas/say-hello-schema';
 import { sendSayHelloEmail } from '@/lib/send-say-hello-email';
+import { revalidatePath } from 'next/cache';
 import type { z } from 'zod';
 
 export type SayHelloResult =
@@ -25,6 +26,8 @@ export async function submitSayHello(
     await prisma.helloMessage.create({
       data: parsed.data,
     });
+
+    revalidatePath('/');
 
     await sendSayHelloEmail(parsed.data);
 
